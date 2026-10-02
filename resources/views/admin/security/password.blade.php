@@ -25,7 +25,7 @@
         @endif
     </div>
 
-    <form method="POST" action="{{ route('admin.security.password.update') }}" class="d-grid gap-3">
+    <form method="POST" action="{{ route('admin.password.update') }}" class="d-grid gap-3">
         @csrf
         @method('PUT')
 
