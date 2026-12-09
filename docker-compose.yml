@@ -21,8 +21,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: yokkute_app
-    ports:
-      - "9000:9000"   # PHP-FPM accessible sur la VM
+    expose:
+      - "9000"        # PHP-FPM interne uniquement — ne jamais exposer sur l'hôte
 
   # ── Nginx web server (reverse proxied by host Nginx) ──────
   nginx:

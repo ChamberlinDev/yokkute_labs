@@ -65,7 +65,8 @@ RUN apk add --no-cache \
         bcmath \
         pcntl \
     && apk del .build-deps \
-    && rm -rf /var/cache/apk/*
+    && rm -rf /var/cache/apk/* \
+    && rm -f /usr/local/lib/php/pearcmd.php /usr/local/lib/php/PEAR.php
 
 # Config PHP production
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/app.ini
