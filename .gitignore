@@ -1,0 +1,22 @@
+# Dépendances
+/node_modules
+
+# Build Next.js
+/.next/
+/out/
+/build
+/coverage
+
+# Fichiers d'environnement (secrets) — seul l'exemple est versionné
+.env*
+!.env.example
+
+# Fichiers générés
+*.tsbuildinfo
+next-env.d.ts
+/src/generated
+
+# Divers
+.DS_Store
+*.pem
+*.log

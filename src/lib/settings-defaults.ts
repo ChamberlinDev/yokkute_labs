@@ -1,0 +1,45 @@
+// Sans dépendance serveur : importable par les scripts (seed, import de l'ancien site).
+/** Valeurs par défaut — utilisées tant qu'un réglage n'a pas été modifié depuis l'admin. */
+export const SETTING_DEFAULTS = {
+  site_name: "Yokkute Labs",
+  site_tagline: "Agence de transformation numérique",
+  site_tagline_en: "Digital transformation agency",
+  footer_text:
+    "Nous accompagnons les entreprises africaines dans leur transformation numérique, de l'audit à l'intelligence artificielle.",
+  footer_text_en:
+    "We help African businesses through their digital transformation, from the first audit to artificial intelligence.",
+  home_meta_title: "Yokkute Labs — Agence de transformation numérique & IA",
+  home_meta_title_en: "Yokkute Labs — Digital transformation & AI agency",
+  home_hero_title: "Transformez votre entreprise\nà l'ère du numérique et de l'IA",
+  home_hero_title_en: "Transform your company\nfor the digital and AI era",
+  home_hero_sub:
+    "Nous accompagnons les entreprises africaines, de l'audit initial à l'intégration de l'intelligence artificielle, avec des solutions concrètes, adaptées à votre réalité de terrain.",
+  home_hero_sub_en:
+    "We help African businesses move from initial audit to AI integration with practical solutions tailored to their real operational constraints.",
+  home_primary_cta_label: "Démarrer avec un audit gratuit",
+  home_primary_cta_label_en: "Start with a free audit",
+  home_primary_cta_url: "/contact",
+  home_secondary_cta_label: "Voir notre approche",
+  home_secondary_cta_label_en: "See our approach",
+  home_secondary_cta_url: "#approche",
+  announcement_enabled: "0",
+  announcement_text: "Nouveau : nos offres d'intégration IA pour les PME.",
+  announcement_text_en: "New: our AI integration offers for SMEs.",
+  announcement_url: "/services",
+  contact_email: "solution@yokkutelabs.com",
+  rh_email: "solution@yokkutelabs.com",
+  mail_notifications_enabled: "1",
+  contact_notification_email: "",
+  rh_notification_email: "",
+  contact_phone: "+221 77 148 89 37",
+  whatsapp_number: "221771488937",
+  contact_address: "Dakar, Sénégal",
+  contact_address_en: "Dakar, Senegal",
+  linkedin_url: "",
+  facebook_url: "",
+  instagram_url: "",
+  twitter_url: "",
+  ga_measurement_id: "G-6503ZFYF8E",
+  logo_key: "",
+  partners_section_enabled: "1",
+} as const;

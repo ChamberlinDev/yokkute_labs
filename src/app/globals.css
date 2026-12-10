@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-glow: var(--brand-glow);
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - var(--marquee-gap, 3rem) / 2)); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+:root {
+  /* Couleurs de marque (issues du logo) */
+  --brand: #0f9d68;
+  --brand-teal: #084863;
+  --brand-glow: #22c38a;
+
+  --background: #ffffff;
+  --foreground: #06130d;
+  --card: #ffffff;
+  --card-foreground: #06130d;
+  --popover: #ffffff;
+  --popover-foreground: #06130d;
+  --primary: #0f9d68;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f6f3;
+  --secondary-foreground: #06130d;
+  --muted: #f3f7f5;
+  --muted-foreground: #5a6b63;
+  --accent: #e7f6ee;
+  --accent-foreground: #075c3d;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e3eae6;
+  --input: #dbe4df;
+  --ring: #0f9d68;
+  --chart-1: #0f9d68;
+  --chart-2: #084863;
+  --chart-3: #22c38a;
+  --chart-4: #7dd8b0;
+  --chart-5: #3b7f9c;
+  --radius: 0.75rem;
+  --sidebar: #fafcfb;
+  --sidebar-foreground: #06130d;
+  --sidebar-primary: #0f9d68;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #edf4f0;
+  --sidebar-accent-foreground: #06130d;
+  --sidebar-border: #e3eae6;
+  --sidebar-ring: #0f9d68;
+}
+
+.dark {
+  --background: #040a07;
+  --foreground: #ecf4ef;
+  --card: #08120d;
+  --card-foreground: #ecf4ef;
+  --popover: #0a1510;
+  --popover-foreground: #ecf4ef;
+  --primary: #22c38a;
+  --primary-foreground: #02130b;
+  --secondary: #0f1c16;
+  --secondary-foreground: #ecf4ef;
+  --muted: #0e1914;
+  --muted-foreground: #8ea198;
+  --accent: #0f2a1e;
+  --accent-foreground: #b7f0d6;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.13);
+  --ring: #22c38a;
+  --chart-1: #22c38a;
+  --chart-2: #4aa3c7;
+  --chart-3: #7dd8b0;
+  --chart-4: #0f9d68;
+  --chart-5: #2f6f8a;
+  --sidebar: #060e0a;
+  --sidebar-foreground: #ecf4ef;
+  --sidebar-primary: #22c38a;
+  --sidebar-primary-foreground: #02130b;
+  --sidebar-accent: #0f1c16;
+  --sidebar-accent-foreground: #ecf4ef;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #22c38a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── Utilitaires « tech » ─────────────────────────────────── */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  }
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg, var(--brand-glow) 0%, var(--brand) 45%, #2f8fb3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-shimmer {
+    background-image: linear-gradient(110deg, var(--foreground) 35%, var(--brand-glow) 50%, var(--foreground) 65%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shimmer);
+  }
+  /* Bordure lumineuse animée (style Vercel/Linear) */
+  .border-beam {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--beam-angle, 0deg), transparent 0deg, var(--brand-glow) 40deg, transparent 90deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam-rotate 5s linear infinite;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-rotate {
+  to { --beam-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: color-mix(in oklab, var(--brand) 25%, transparent); }

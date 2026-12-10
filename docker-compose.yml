@@ -1,0 +1,88 @@
+# Déploiement de production : application + PostgreSQL + MinIO, auto-hébergés.
+#
+#   cp .env.example .env.production   # puis renseigner les secrets
+#   docker compose --env-file .env.production up -d --build
+#   docker compose --env-file .env.production run --rm migrate pnpm db:seed   # 1re installation uniquement
+#
+# Seul le port de l'application est publié, et uniquement sur 127.0.0.1 :
+# placez un reverse proxy HTTPS (Nginx, Caddy…) devant, comme pour l'ancien site.
+name: yokkute
+
+x-env: &app-env
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  APP_URL: ${APP_URL}
+  S3_ENDPOINT: http://minio:9000
+  S3_REGION: us-east-1
+  S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+  S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+  S3_BUCKET_PUBLIC: ${S3_BUCKET_PUBLIC:-yokkute-public}
+  S3_BUCKET_PRIVATE: ${S3_BUCKET_PRIVATE:-yokkute-private}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_SECURE: ${SMTP_SECURE:-false}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+  ADMIN_SEED_EMAIL: ${ADMIN_SEED_EMAIL:-}
+  ADMIN_SEED_PASSWORD: ${ADMIN_SEED_PASSWORD:-}
+  ADMIN_SEED_NAME: ${ADMIN_SEED_NAME:-}
+
+services:
+  app:
+    build: { context: ., target: runner }
+    image: yokkute-web:latest
+    restart: unless-stopped
+    environment: *app-env
+    ports:
+      - "127.0.0.1:${APP_PORT:-8088}:3000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      minio: { condition: service_started }
+    networks: [internal]
+
+  migrate:
+    build: { context: ., target: migrator }
+    image: yokkute-web-migrate:latest
+    restart: "no"
+    environment: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [internal]
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  minio:
+    # Image MinIO maintenue (minio/minio n'est plus publiée sur Docker Hub).
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    # Console d'administration MinIO accessible uniquement depuis le serveur (tunnel SSH).
+    ports:
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    networks: [internal]
+
+volumes:
+  pg_data:
+  minio_data:
+
+networks:
+  internal:

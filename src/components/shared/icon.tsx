@@ -1,0 +1,70 @@
+import {
+  BarChart3,
+  Bot,
+  Brain,
+  Briefcase,
+  ChartColumn,
+  ClipboardCheck,
+  Cloud,
+  Code,
+  Compass,
+  Cpu,
+  Database,
+  Globe,
+  GraduationCap,
+  Layers,
+  Lightbulb,
+  LineChart,
+  Lock,
+  Megaphone,
+  Rocket,
+  Search,
+  Server,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Target,
+  Users,
+  Workflow,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+/** Icônes disponibles pour les services (sélectionnables depuis l'admin). */
+export const ICONS: Record<string, LucideIcon> = {
+  "clipboard-check": ClipboardCheck,
+  lightbulb: Lightbulb,
+  globe: Globe,
+  workflow: Workflow,
+  bot: Bot,
+  "graduation-cap": GraduationCap,
+  "chart-column": ChartColumn,
+  "bar-chart": BarChart3,
+  "line-chart": LineChart,
+  brain: Brain,
+  briefcase: Briefcase,
+  cloud: Cloud,
+  code: Code,
+  compass: Compass,
+  cpu: Cpu,
+  database: Database,
+  layers: Layers,
+  lock: Lock,
+  megaphone: Megaphone,
+  rocket: Rocket,
+  search: Search,
+  server: Server,
+  shield: Shield,
+  smartphone: Smartphone,
+  sparkles: Sparkles,
+  target: Target,
+  users: Users,
+  zap: Zap,
+};
+
+export const ICON_NAMES = Object.keys(ICONS);
+
+export function DynamicIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = ICONS[name] ?? Sparkles;
+  return <Icon className={className} aria-hidden />;
+}
